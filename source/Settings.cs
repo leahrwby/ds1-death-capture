@@ -11,9 +11,9 @@ namespace DeathCapture
         private const string Defaults =
             "# 0 = PNG screenshot, 1 = AVI video.\r\n" +
             "SaveVideo=1\r\n" +
-            "# Seconds before the death banner (0.5-30).\r\n" +
+            "# Total video length in seconds (0.5-30).\r\n" +
             "VideoSeconds=10\r\n" +
-            "# 1 = include the death screen and fade, 0 = save only the lead-in.\r\n" +
+            "# 1 = end after the death banner fades, 0 = end before it appears.\r\n" +
             "VideoUntilBannerEnds=1\r\n" +
             "# Optional earlier cut when VideoUntilBannerEnds=0 (0-5 seconds).\r\n" +
             "VideoEndBeforeBannerSeconds=0\r\n";

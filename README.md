@@ -14,15 +14,15 @@ Edit `config.txt` with a text editor, then restart the utility.
 | --- | --- |
 | `SaveVideo=0` | Save a PNG showing the death banner. |
 | `SaveVideo=1` | Save a silent MJPEG AVI replay. This is the default. |
-| `VideoSeconds=10` | Set the lead-in to 0.5–30 seconds. Use a period for decimals. |
-| `VideoUntilBannerEnds=1` | Include the death banner and its fade. Set to `0` to save just the lead-in. |
+| `VideoSeconds=10` | Set the total video length to 0.5–30 seconds in either recording mode. Use a period for decimals. |
+| `VideoUntilBannerEnds=1` | End the clip after the death banner fades. Set to `0` to end it before the banner appears. |
 | `VideoEndBeforeBannerSeconds=0` | With `VideoUntilBannerEnds=0`, move the replay's end 0–5 seconds earlier than the detected banner. |
 
-With `VideoUntilBannerEnds=1`, the replay starts 10 seconds before the tool first detects the death banner by default. To cover the fade, the tool waits until the banner has gone undetected for one full second. Recording ends at most 20 seconds after the first detection. If the game loses focus or you close the tool during recording, it saves what it has captured so far.
+With `VideoUntilBannerEnds=1`, the default video is the final 10 seconds of captured footage ending when the death banner fades. The tool waits for one continuous second without detection to cover the fade. If the banner persists, recording stops 20 seconds after its first detection. If the game loses focus or you close the tool during recording, the clip ends at the last captured frame.
 
-The banner can appear after the fatal moment. Output is capped at 1280×720, with a video target of 20 FPS. The lead-in can be shorter if the buffered history is shorter than expected. Custom death banners and some ring revival messages may be missed.
+When buffered footage is short, `VideoUntilBannerEnds=1` repeats the earliest available frame at the start to reach the configured length. With `VideoUntilBannerEnds=0`, the saved video can be shorter than the configured length. Output is capped at 1280×720 and video length is rounded to a whole frame at 20 FPS. The banner can appear after the fatal moment. Custom death banners and some ring revival messages may be missed.
 
-If your previous config sets a nonzero `VideoEndBeforeBannerSeconds`, add `VideoUntilBannerEnds=1` to include the full death screen.
+If your previous config sets a nonzero `VideoEndBeforeBannerSeconds`, add `VideoUntilBannerEnds=1` to end the video after the fade.
 
 ## Build from source
 

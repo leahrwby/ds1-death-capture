@@ -113,7 +113,6 @@ namespace DeathCapture
         private readonly DeathDetector detector = new DeathDetector();
         private readonly DeathTrigger trigger = new DeathTrigger();
         private string recordingPath;
-        private double recordingStart;
         private double recordingDeadline;
         private double lastFrame;
 
@@ -174,14 +173,12 @@ namespace DeathCapture
             else if (settings.VideoUntilBannerEnds)
             {
                 recordingPath = NewPath(".avi");
-                recordingStart = bannerStart - settings.VideoSeconds;
                 recordingDeadline = bannerStart + MaximumBannerSeconds;
-                replay.HoldFrom(recordingStart);
                 Outcome = "已检测到死亡。等待画面结束后保存视频。";
             }
             else
             {
-                SaveVideo(NewPath(".avi"), bannerStart - settings.EndOffset, settings.VideoSeconds, string.Empty);
+                SaveVideo(NewPath(".avi"), bannerStart - settings.EndOffset, string.Empty);
             }
         }
 
@@ -190,21 +187,14 @@ namespace DeathCapture
             string path = recordingPath;
             recordingPath = null;
             double end = Math.Min(lastFrame + FrameDuration, recordingDeadline);
-            try
-            {
-                SaveVideo(path, end, end - recordingStart, reason);
-            }
-            finally
-            {
-                replay.ReleaseHold();
-            }
+            SaveVideo(path, end, reason);
         }
 
-        private void SaveVideo(string path, double end, double duration, string reason)
+        private void SaveVideo(string path, double end, string reason)
         {
             try
             {
-                double stored = replay.Save(path, end, duration);
+                double stored = replay.Save(path, end, settings.VideoSeconds, settings.VideoUntilBannerEnds);
                 if (stored == 0)
                     Outcome = "已检测死亡。当前前台画面还未积累到可保存的长度。";
                 else

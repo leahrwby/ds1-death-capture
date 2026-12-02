@@ -60,8 +60,8 @@ namespace DeathCapture
             if (settings.SaveVideo)
             {
                 string format = settings.VideoUntilBannerEnds
-                    ? "自动保存 AVI 回放 · 提示前 {0:0.##} 秒至死亡提示消失"
-                    : "自动保存 {0:0.##} 秒 AVI 回放";
+                    ? "自动保存 AVI 回放 · 总长 {0:0.##} 秒 · 录到死亡提示消失"
+                    : "自动保存 AVI 回放 · 目标总长 {0:0.##} 秒 · 截止于死亡提示前";
                 mode = string.Format(CultureInfo.InvariantCulture, format, settings.VideoSeconds);
             }
             Controls.Add(BuildLabel(mode, 18, 19, 456, 25));
