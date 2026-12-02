@@ -1,7 +1,7 @@
 # 0 = PNG screenshot, 1 = AVI video.
-SaveVideo=0
+SaveVideo=1
 # Seconds before the death banner (0.5-30).
-VideoSeconds=3
+VideoSeconds=10
 # 1 = include the death screen and fade, 0 = save only the lead-in.
 VideoUntilBannerEnds=1
 # Optional earlier cut when VideoUntilBannerEnds=0 (0-5 seconds).

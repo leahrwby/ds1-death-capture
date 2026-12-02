@@ -10,9 +10,9 @@ namespace DeathCapture
     {
         private const string Defaults =
             "# 0 = PNG screenshot, 1 = AVI video.\r\n" +
-            "SaveVideo=0\r\n" +
+            "SaveVideo=1\r\n" +
             "# Seconds before the death banner (0.5-30).\r\n" +
-            "VideoSeconds=3\r\n" +
+            "VideoSeconds=10\r\n" +
             "# 1 = include the death screen and fade, 0 = save only the lead-in.\r\n" +
             "VideoUntilBannerEnds=1\r\n" +
             "# Optional earlier cut when VideoUntilBannerEnds=0 (0-5 seconds).\r\n" +
@@ -39,8 +39,8 @@ namespace DeathCapture
             }
 
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            bool saveVideo = false;
-            double seconds = 3;
+            bool saveVideo = true;
+            double seconds = 10;
             bool? untilBannerEnds = null;
             double endOffset = 0;
             string[] lines = File.ReadAllLines(file);

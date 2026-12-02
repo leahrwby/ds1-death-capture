@@ -12,13 +12,13 @@ Edit `config.txt` with a text editor, then restart the utility.
 
 | Setting | Effect |
 | --- | --- |
-| `SaveVideo=0` | Save a PNG showing the death banner. This is the default. |
-| `SaveVideo=1` | Save a silent MJPEG AVI replay. |
-| `VideoSeconds=3` | Set the lead-in to 0.5–30 seconds. Use a period for decimals. |
+| `SaveVideo=0` | Save a PNG showing the death banner. |
+| `SaveVideo=1` | Save a silent MJPEG AVI replay. This is the default. |
+| `VideoSeconds=10` | Set the lead-in to 0.5–30 seconds. Use a period for decimals. |
 | `VideoUntilBannerEnds=1` | Include the death banner and its fade. Set to `0` to save just the lead-in. |
 | `VideoEndBeforeBannerSeconds=0` | With `VideoUntilBannerEnds=0`, move the replay's end 0–5 seconds earlier than the detected banner. |
 
-With `VideoUntilBannerEnds=1`, the replay starts 3 seconds before the tool first detects the death banner by default. To cover the fade, the tool waits until the banner has gone undetected for one full second. Recording ends at most 20 seconds after the first detection. If the game loses focus or you close the tool during recording, it saves what it has captured so far.
+With `VideoUntilBannerEnds=1`, the replay starts 10 seconds before the tool first detects the death banner by default. To cover the fade, the tool waits until the banner has gone undetected for one full second. Recording ends at most 20 seconds after the first detection. If the game loses focus or you close the tool during recording, it saves what it has captured so far.
 
 The banner can appear after the fatal moment. Output is capped at 1280×720, with a video target of 20 FPS. The lead-in can be shorter if the buffered history is shorter than expected. Custom death banners and some ring revival messages may be missed.
 
