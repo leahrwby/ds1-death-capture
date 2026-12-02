@@ -1,0 +1,6 @@
+# 0 = PNG screenshot; 1 = AVI video.
+SaveVideo=0
+# Replay length in seconds (0.5-30).
+VideoSeconds=3
+# End the replay this many seconds before the detected death banner (0-5).
+VideoEndBeforeBannerSeconds=0
