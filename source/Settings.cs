@@ -9,22 +9,26 @@ namespace DeathCapture
     internal sealed class Settings
     {
         private const string Defaults =
-            "# 0 = save a PNG screenshot; 1 = save an AVI video.\r\n" +
+            "# 0 = PNG screenshot, 1 = AVI video.\r\n" +
             "SaveVideo=0\r\n" +
-            "# Replay length in seconds. Use a decimal point for fractions such as 3.5.\r\n" +
+            "# Seconds before the death banner (0.5-30).\r\n" +
             "VideoSeconds=3\r\n" +
-            "# Move the end of the video this many seconds earlier than the death banner.\r\n" +
+            "# 1 = include the death screen and fade, 0 = save only the lead-in.\r\n" +
+            "VideoUntilBannerEnds=1\r\n" +
+            "# Optional earlier cut when VideoUntilBannerEnds=0 (0-5 seconds).\r\n" +
             "VideoEndBeforeBannerSeconds=0\r\n";
 
         internal readonly bool SaveVideo;
         internal readonly double VideoSeconds;
+        internal readonly bool VideoUntilBannerEnds;
         internal readonly double EndOffset;
 
-        private Settings(bool saveVideo, double videoSeconds, double endOffset)
+        private Settings(bool saveVideo, double videoSeconds, bool videoUntilBannerEnds, double endOffset)
         {
             SaveVideo = saveVideo;
             VideoSeconds = videoSeconds;
-            EndOffset = endOffset;
+            VideoUntilBannerEnds = videoUntilBannerEnds;
+            EndOffset = videoUntilBannerEnds ? 0 : endOffset;
         }
 
         internal static Settings Load(string file)
@@ -37,6 +41,7 @@ namespace DeathCapture
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             bool saveVideo = false;
             double seconds = 3;
+            bool? untilBannerEnds = null;
             double endOffset = 0;
             string[] lines = File.ReadAllLines(file);
             for (int i = 0; i < lines.Length; i++)
@@ -60,12 +65,13 @@ namespace DeathCapture
                 switch (key.ToUpperInvariant())
                 {
                     case "SAVEVIDEO":
-                        if (value != "0" && value != "1")
-                            throw Invalid(i, "SaveVideo 只能填 0 或 1。");
-                        saveVideo = value == "1";
+                        saveVideo = ReadSwitch(i, value, key);
                         break;
                     case "VIDEOSECONDS":
                         seconds = ReadNumber(i, value, 0.5, 30, key);
+                        break;
+                    case "VIDEOUNTILBANNERENDS":
+                        untilBannerEnds = ReadSwitch(i, value, key);
                         break;
                     case "VIDEOENDBEFOREBANNERSECONDS":
                         endOffset = ReadNumber(i, value, 0, 5, key);
@@ -74,7 +80,14 @@ namespace DeathCapture
                         throw Invalid(i, "未知配置项 " + key + "。");
                 }
             }
-            return new Settings(saveVideo, seconds, endOffset);
+            return new Settings(saveVideo, seconds, untilBannerEnds ?? (endOffset == 0), endOffset);
+        }
+
+        private static bool ReadSwitch(int line, string value, string key)
+        {
+            if (value != "0" && value != "1")
+                throw Invalid(line, key + " 只能填 0 或 1。");
+            return value == "1";
         }
 
         private static double ReadNumber(int line, string value, double min, double max, string key)

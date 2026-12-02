@@ -14,10 +14,15 @@ Edit `config.txt` with a text editor, then restart the utility.
 | --- | --- |
 | `SaveVideo=0` | Save a PNG showing the death banner. This is the default. |
 | `SaveVideo=1` | Save a silent MJPEG AVI replay. |
-| `VideoSeconds=3` | Set the replay length to 0.5–30 seconds. Use a period for decimals. |
-| `VideoEndBeforeBannerSeconds=0` | Move the replay's end 0–5 seconds earlier than the detected banner. |
+| `VideoSeconds=3` | Set the lead-in to 0.5–30 seconds. Use a period for decimals. |
+| `VideoUntilBannerEnds=1` | Include the death banner and its fade. Set to `0` to save just the lead-in. |
+| `VideoEndBeforeBannerSeconds=0` | With `VideoUntilBannerEnds=0`, move the replay's end 0–5 seconds earlier than the detected banner. |
 
-The banner appears after the fatal moment. Replay timing is based on the banner. Output is capped at 1280×720, with a video target of 20 FPS. Leaving the game window clears the replay buffer. Replays may be shorter if the available buffered history is shorter than the configured length. Custom death banners and some ring revival messages may be missed.
+With `VideoUntilBannerEnds=1`, the replay starts 3 seconds before the tool first detects the death banner by default. To cover the fade, the tool waits until the banner has gone undetected for one full second. Recording ends at most 20 seconds after the first detection. If the game loses focus or you close the tool during recording, it saves what it has captured so far.
+
+The banner can appear after the fatal moment. Output is capped at 1280×720, with a video target of 20 FPS. The lead-in can be shorter if the buffered history is shorter than expected. Custom death banners and some ring revival messages may be missed.
+
+If your previous config sets a nonzero `VideoEndBeforeBannerSeconds`, add `VideoUntilBannerEnds=1` to include the full death screen.
 
 ## Build from source
 
@@ -25,4 +30,6 @@ In the source archive, run `source\build.cmd` from Command Prompt. It uses the W
 
 The source and compiled release are provided under the MIT License. See [LICENSE](LICENSE).
 
-The implementation and documentation were generated with OpenAI Codex. Detection was checked against recorded death screens from both editions. PNG output and 3-second and 4.5-second AVI exports were verified on Windows. Live end-to-end testing inside the two games is pending.
+The implementation and documentation were generated with OpenAI Codex. Detection was checked against recorded death screens from both editions. PNG output and AVI clips spanning the lead-in, banner, and fade-out were verified on Windows. Live end-to-end testing inside the games is pending.
+
+For questions, contact leahwing666@gmail.com.

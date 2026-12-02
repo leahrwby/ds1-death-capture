@@ -11,12 +11,15 @@ namespace DeathCapture
     {
         internal const int FramesPerSecond = 20;
         private const long MaxBytes = 192L * 1024 * 1024;
+        private const double HoldSamplingMargin = 0.1;
+        private const double TimestampTolerance = 0.000001;
         private readonly double retention;
         private readonly Queue<Frame> frames = new Queue<Frame>();
         private readonly MemoryStream encoded = new MemoryStream();
         private readonly ImageCodecInfo jpeg;
         private readonly EncoderParameters quality = new EncoderParameters(1);
         private long bytes;
+        private double? holdCutoff;
         private int width;
         private int height;
 
@@ -46,11 +49,22 @@ namespace DeathCapture
         {
             frames.Clear();
             bytes = 0;
+            ReleaseHold();
+        }
+
+        internal void HoldFrom(double start)
+        {
+            holdCutoff = start - HoldSamplingMargin;
+        }
+
+        internal void ReleaseHold()
+        {
+            holdCutoff = null;
         }
 
         internal void Add(Bitmap bitmap, double time)
         {
-            if (bitmap.Width != width || bitmap.Height != height)
+            if (frames.Count > 0 && (bitmap.Width != width || bitmap.Height != height))
                 Clear();
             width = bitmap.Width;
             height = bitmap.Height;
@@ -60,7 +74,11 @@ namespace DeathCapture
             byte[] data = encoded.ToArray();
             frames.Enqueue(new Frame { Time = time, Jpeg = data });
             bytes += data.Length;
-            while (frames.Count > 1 && (frames.Peek().Time < time - retention || bytes > MaxBytes))
+
+            double cutoff = time - retention;
+            if (holdCutoff.HasValue)
+                cutoff = Math.Min(cutoff, holdCutoff.Value);
+            while (frames.Count > 1 && (frames.Peek().Time < cutoff || bytes > MaxBytes))
                 bytes -= frames.Dequeue().Jpeg.Length;
         }
 
@@ -75,13 +93,13 @@ namespace DeathCapture
             if (count < 1)
                 return 0;
 
-            // Sample the frame at or before each slot. The last slot is strictly before the trigger.
+            // Sample the frame at or before each slot. The final slot starts one frame period before the endpoint.
             var images = new List<byte[]>(count);
             int index = 0;
             for (int slot = 0; slot < count; slot++)
             {
                 double sample = end - (count - slot) / (double)FramesPerSecond;
-                while (index + 1 < captured.Length && captured[index + 1].Time <= sample)
+                while (index + 1 < captured.Length && captured[index + 1].Time <= sample + TimestampTolerance)
                     index++;
                 images.Add(captured[index].Jpeg);
             }

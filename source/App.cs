@@ -56,9 +56,14 @@ namespace DeathCapture
             Font = SystemFonts.MessageBoxFont;
             ClientSize = new Size(495, 208);
 
-            string mode = settings.SaveVideo
-                ? string.Format(CultureInfo.InvariantCulture, "自动保存 {0:0.##} 秒 AVI 回放", settings.VideoSeconds)
-                : "自动保存 PNG 截图";
+            string mode = "自动保存 PNG 截图";
+            if (settings.SaveVideo)
+            {
+                string format = settings.VideoUntilBannerEnds
+                    ? "自动保存 AVI 回放 · 提示前 {0:0.##} 秒至死亡提示消失"
+                    : "自动保存 {0:0.##} 秒 AVI 回放";
+                mode = string.Format(CultureInfo.InvariantCulture, format, settings.VideoSeconds);
+            }
             Controls.Add(BuildLabel(mode, 18, 19, 456, 25));
             Label status = BuildLabel(monitor.Status, 18, 49, 456, 23);
             Label outcome = BuildLabel(monitor.Outcome, 18, 77, 456, 40);

@@ -1,6 +1,8 @@
-# 0 = PNG screenshot; 1 = AVI video.
+# 0 = PNG screenshot, 1 = AVI video.
 SaveVideo=0
-# Replay length in seconds (0.5-30).
+# Seconds before the death banner (0.5-30).
 VideoSeconds=3
-# End the replay this many seconds before the detected death banner (0-5).
+# 1 = include the death screen and fade, 0 = save only the lead-in.
+VideoUntilBannerEnds=1
+# Optional earlier cut when VideoUntilBannerEnds=0 (0-5 seconds).
 VideoEndBeforeBannerSeconds=0
